@@ -4,8 +4,8 @@ import { Conflict, Connection, Dragging, Hero, LiveFiles, Shelf } from '../compo
 import { VERSION } from '../version.rip'
 
 REPO =! 'https://github.com/shreeve/transfer'
-DOWNLOAD =! 'https://github.com/shreeve/transfer/releases/latest/download/Transfer.zip'
-INSTALL =! 'curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/Scripts/install.sh | bash'
+DOWNLOAD =! 'https://github.com/shreeve/transfer/releases/latest/download/Transfer.dmg'
+INSTALL =! 'curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/install.sh | bash'
 BREW =! 'brew install --cask shreeve/tap/transfer-sftp'
 
 # The four things a file does, as the spec's table has them.

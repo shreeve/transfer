@@ -28,8 +28,8 @@ sparkle="$(find "$scratch/artifacts" -type d -name Sparkle.framework -path '*mac
 cp -R "$sparkle" "$app/Contents/Frameworks/Sparkle.framework"
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$app/Contents/MacOS/Transfer"
 
-# Local builds are ad-hoc signed. Releases pass SIGN="Developer ID Application: …" (release.sh
-# does), which signs every piece with that identity, inner components first, with the hardened
+# Local builds are ad-hoc signed. Releases pass SIGN="Developer ID Application: …" (the
+# release script does), which signs every piece with that identity, inner components first, with the hardened
 # runtime and a secure timestamp, as notarization requires. The hardened runtime is only for
 # real identities: with ad-hoc signatures its library validation refuses the framework because
 # neither side has a team.

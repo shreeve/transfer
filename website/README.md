@@ -37,8 +37,8 @@ to the router as its base; locally, from `/`. It carries `.nojekyll`, since Jeky
 
 ## Changing it
 
-The download buttons fetch the latest release's `Transfer.zip`, and the version the page names
-comes from the tags, so after a release a rebuild and a commit of `dist/` are all the page needs.
+The download buttons fetch the latest release's `Transfer.dmg`. A release rebuilds the page with
+its version and pushes it with the tag, so the page needs nothing afterwards.
 Words and sections are in `routes/index.rip`; the pictures in `components/mockups.rip` scale as
 one through container units (`cqw`), so a change there keeps its proportions at every width.
 Every claim on the page comes from `docs/SPEC.md` or `CHANGELOG.md`, and the speed figures are

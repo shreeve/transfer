@@ -38,19 +38,19 @@ It is a browser, not a mounted disk: there is no background helper, sync folder,
 
 Transfer needs a Mac with Apple silicon running macOS 27 or later. Pick one way; each puts the same `Transfer.app` in your Applications folder.
 
+**One-command installer**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/install.sh | bash
+```
+
 **Homebrew**
 
 ```bash
 brew install --cask shreeve/tap/transfer-sftp
 ```
 
-**One-command installer**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/Scripts/install.sh | bash
-```
-
-**Download.** Get `Transfer.zip` from the [latest release](https://github.com/shreeve/transfer/releases/latest), open it, and drag `Transfer.app` to Applications.
+**Download.** Get [`Transfer.dmg`](https://github.com/shreeve/transfer/releases/latest/download/Transfer.dmg), open it, and drag Transfer to Applications.
 
 The first time you open Transfer after a Homebrew install or a download, macOS asks you to confirm opening an app from the internet; that is normal. Then open it from Launchpad, Spotlight, or with `open -a Transfer`.
 
@@ -59,10 +59,10 @@ The first time you open Transfer after a Homebrew install or a download, macOS a
 
 **Homebrew** adds the `shreeve/tap` tap the first time. The cask is `transfer-sftp` because Homebrew's own `transfer` is a different app, which also installs a `Transfer.app`; the two cannot be installed together.
 
-**The installer** downloads the newest release from GitHub and installs it only if the app is signed with Transfer's Developer ID and Gatekeeper accepts it as notarized, so it stops, changing nothing, on a Mac where Gatekeeper's checks are turned off. It puts `Transfer.app` in `/Applications` (or `~/Applications` if `/Applications` is not writable). An existing copy is replaced only once the new one is ready, so a failed install leaves it in place. To install somewhere else, name the folder:
+**The installer** downloads the newest release from GitHub and installs it only if the app is signed with Transfer's Developer ID and Gatekeeper accepts it as notarized, so it stops, changing nothing, on a Mac where Gatekeeper's checks are turned off. It puts `Transfer.app` in `/Applications` (or `~/Applications` if `/Applications` is not writable). It asks you to quit Transfer first if it is open. An existing copy is replaced only once the new one is ready, so a failed install leaves it in place. To install somewhere else, name the folder:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/Scripts/install.sh | TRANSFER_DEST=~/Apps bash
+curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/install.sh | DEST=~/Apps bash
 ```
 
 The bundle id is `com.github.shreeve.transfer`.
@@ -71,7 +71,7 @@ The bundle id is `com.github.shreeve.transfer`.
 
 ## Update
 
-Transfer updates itself, however it was installed. Choose **Transfer → Check for Updates…** at any time; a new version downloads, installs, and relaunches when you click **Install Update**. Settings → Updates turns automatic checks on or off and shows when it last checked.
+Transfer updates itself, however it was installed. Choose **Transfer → Check for Updates…** at any time; a new version downloads, installs, and relaunches when you click **Install Update**. It checks once a day; Settings → Updates turns that on or off and shows when it last checked.
 
 - **Homebrew:** `brew upgrade` skips Transfer, since the app keeps itself current, and `brew list --versions` may show the version first installed. `brew upgrade --greedy transfer-sftp` updates it through Homebrew instead.
 - **Installer:** running the install command again also updates to the newest release, replacing the app in place.
@@ -89,7 +89,7 @@ brew uninstall --cask transfer-sftp
 **Installer**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/Scripts/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/shreeve/transfer/main/install.sh | bash -s -- --uninstall
 ```
 
 **Download.** Drag `Transfer.app` from Applications to the Trash.
@@ -184,7 +184,7 @@ The port is optional (2222 by default). Without the server those suites report s
 | [`docs/SPEC.md`](docs/SPEC.md) | What the app does: every action and the rules it keeps |
 | [`HANDOFF.md`](HANDOFF.md) | How the code works, including the window layout and the traps that already cost a day |
 | [`AGENTS.md`](AGENTS.md) | The short rule list for an automated session |
-| [`docs/RELEASING.md`](docs/RELEASING.md) | How releases and updates work (`Scripts/release.sh X.Y.Z`) |
+| [`docs/RELEASING.md`](docs/RELEASING.md) | How releases and updates work |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each version |
 
 ## License

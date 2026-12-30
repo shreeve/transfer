@@ -1,6 +1,15 @@
 # Changelog
 
-What changed in each release of Transfer. `Scripts/release.sh <version>` publishes that version's section as the GitHub release notes and as the notes Sparkle shows in the update dialog, and refuses to release a version that has no section here. Changes not yet released collect under Unreleased, whose heading becomes the version's when it ships.
+What changed in each release of Transfer. The release script (`docs/RELEASING.md`) publishes that version's section as the GitHub release notes and as the notes Sparkle shows in the update dialog, and refuses to release a version that has no section here. Changes not yet released collect under Unreleased, whose heading becomes the version's when it ships.
+
+## 2.1.0 — Unreleased
+
+Installing and updating Transfer now work the same way as in the author's other Mac apps. Nothing else changes.
+
+- Transfer comes as a disk image, `Transfer.dmg`: open it and drag Transfer to Applications. The installer, Homebrew and in-app updates use the same file.
+- The one-command installer moved to `install.sh` at the top of the repository. The old address still works. It now asks you to quit Transfer before replacing or removing it, and `DEST` replaces `TRANSFER_DEST`.
+- Transfer checks for updates once a day without asking first. Settings → Updates turns that off, and a choice you already made stays.
+- Updates are signed with a key of Transfer's own, no longer one it shared with another app.
 
 ## 2.0.0 — 2026-10-26
 
