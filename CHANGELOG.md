@@ -2,7 +2,7 @@
 
 What changed in each release of Transfer. The release script (`docs/RELEASING.md`) publishes that version's section as the GitHub release notes and as the notes Sparkle shows in the update dialog, and refuses to release a version that has no section here. Changes not yet released collect under Unreleased, whose heading becomes the version's when it ships.
 
-## 2.1.0 — Unreleased
+## 2.1.0 — 2026-12-29
 
 Installing and updating Transfer now work the same way as in the author's other Mac apps. Nothing else changes.
 
